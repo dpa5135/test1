@@ -1,1 +1,107 @@
+#	Analysis item	What they want	Priority
+1	Year-over-year SAR comparison	Compare SAR counts for 2024, 2025, and 2026 YTD to determine whether suspicious activity involving Downtown Flushing has increased.	Suggested
+2	Suspicious activity categories	Identify the most common suspicious activity categories and subcategories associated with the branch.	Requested
+3	Suspicious activity patterns	Examine available SAR data to identify recurring patterns, such as funnel activity.	Requested, but scope unclear
+4	Branch-only vs. multiple-branch SARs	Compare SARs involving only Downtown Flushing with SARs involving Downtown Flushing and other branches.	Suggested
+5	Significant SAR percentage	Examine the percentage of SARs classified as significant.	Optional — explicitly not a priority
 
+What about SAR summaries?
+They also discussed potentially providing SAR summaries for the OCC, but this was deferred until they clarify whether they need individual AI-generated summaries or an overall summary of activity.
+What I would actually prioritize
+Based on the conversation, I would focus on three relatively simple analyses:
+1. SAR counts by year: 2024 vs. 2025 vs. 2026 YTD.
+2. SAR counts by category/subcategory: Which suspicious activity types occur most frequently?
+3. Branch involvement: How many SARs involve Downtown Flushing exclusively versus multiple branches?
+======================================================================================
+SAR activity by year: Examine SAR activity involving Downtown Flushing for 2024, 2025, and 2026 YTD.
+
+Suspicious activity categories and subcategories: Identify the types of suspicious activity associated with the branch.
+
+Suspicious activity patterns: Identify recurring patterns or trends in the SAR data.
+======================================================================================
+
+# Task: Downtown Flushing Branch — SAR Data Analysis
+
+## Objective
+
+Develop Python code to analyze Suspicious Activity Reports (SARs) associated with the Downtown Flushing branch.
+
+The analysis should focus on SARs filed during **2024, 2025, and 2026 year-to-date**, identifying changes in SAR activity, common suspicious activity categories, recurring patterns, and whether SARs involve only Downtown Flushing or multiple branches.
+
+Use the existing dataset and its available columns. Do not assume column names or data structures without inspecting the data first.
+
+## 1. Year-over-Year SAR Activity
+
+**Objective:** Determine whether SAR activity associated with Downtown Flushing has increased or decreased over the three-year period.
+
+Requirements:
+- Calculate the total number of unique SARs for each year: 2024, 2025, and 2026 YTD.
+- Calculate year-over-year percentage changes where the periods are comparable.
+- Identify whether 2026 shows an increase or decrease relative to previous years.
+- Account for the fact that 2026 is incomplete. Include a comparable YTD analysis using the same cutoff date for prior years when possible.
+
+**Output:** A summary table showing SAR counts by year, percentage changes, and a bar chart.
+
+## 2. Suspicious Activity Categories and Subcategories
+
+**Objective:** Identify the most frequently reported suspicious activity types associated with Downtown Flushing.
+
+Requirements:
+- Extract the suspicious activity categories and subcategories from the dataset.
+- Calculate the number of unique SARs associated with each category and subcategory.
+- Rank categories and subcategories by frequency.
+- Compare category and subcategory distributions across 2024, 2025, and 2026 YTD.
+- Identify categories or subcategories showing notable increases or decreases.
+- If multiple categories or subcategories are associated with a single SAR, count that SAR once per applicable category or subcategory, rather than treating it as multiple SAR filings.
+
+**Output:** Frequency tables by category and subcategory, broken down by year, with appropriate visualizations.
+
+## 3. Suspicious Activity Patterns
+
+**Objective:** Identify recurring suspicious activity patterns associated with Downtown Flushing based on the available SAR data.
+
+Requirements:
+- Analyze the distribution of suspicious activity categories and subcategories to identify recurring patterns.
+- Identify frequently occurring activity types, such as funnel activity, if supported by the data.
+- Examine whether particular suspicious activity patterns have become more or less frequent over time.
+- Highlight notable concentrations or changes in suspicious activity types.
+- Base all findings strictly on the available structured data. Do not infer transaction behaviors that cannot be established from the dataset.
+
+**Output:** A summary table highlighting the most common suspicious activity patterns, their frequencies, and changes over time.
+
+## 4. Downtown Flushing Only vs. Multiple-Branch SARs
+
+**Objective:** Determine how many SARs involve Downtown Flushing exclusively versus Downtown Flushing alongside other branches.
+
+Requirements:
+- Identify SARs associated exclusively with Downtown Flushing.
+- Identify SARs involving Downtown Flushing and at least one additional branch.
+- Calculate the number and percentage of unique SARs in each group.
+- Break down the results by year (2024, 2025, and 2026 YTD).
+- Compare suspicious activity categories and subcategories between the two groups.
+- If the available data does not contain complete branch associations for each SAR, flag the limitation rather than assuming the SAR is branch-exclusive.
+
+**Output:** A comparison table showing SAR counts and percentages for both groups, with a yearly breakdown.
+
+## Technical Requirements
+
+- Use Python with Pandas for data processing and Matplotlib or Seaborn for visualizations.
+- Inspect the input dataset and identify the relevant columns before implementing the analysis.
+- Use **SAR ID as the primary identifier** for counting unique SARs. Case ID should not be used as a substitute unless the data structure requires it and the distinction is documented.
+- Prevent duplicate records or repeated category/branch associations from inflating SAR counts.
+- Handle missing values and inconsistent category/subcategory formatting.
+- Use the SAR filing date to determine the reporting year, unless the dataset specifies another appropriate reporting date.
+- Make the analysis reproducible and modular, with separate functions for each analysis.
+- Export results to an Excel workbook with separate worksheets for each analysis.
+- Save visualizations as image files.
+- Include a short, factual summary of the main findings based on the calculated results.
+- Do not fabricate missing information or interpret statistical differences as evidence of wrongdoing.
+
+## Expected Deliverables
+
+1. Python code implementing all four analyses.
+2. An Excel workbook containing the results and summary tables.
+3. Charts illustrating the major findings.
+4. A concise summary of the observed trends and suspicious activity patterns.
+
+First, inspect the dataset, explain the relevant columns and any data limitations, and then implement the analysis using the actual data structure.
